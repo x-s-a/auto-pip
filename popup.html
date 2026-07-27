@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto PiP</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <svg class="brand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <rect x="11" y="9" width="9" height="6" rx="1" ry="1"></rect>
+        </svg>
+        <span class="brand-logo">Auto PiP</span>
+      </div>
+      <span class="badge-pill">v1.0</span>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="heading-lg">Look forward to smooth video.</h1>
+      <p class="body-sm">Automatically pop up videos in Picture-in-Picture when switching tabs.</p>
+    </section>
+
+    <!-- Category Scope Nav -->
+    <nav class="pill-tabs-nav">
+      <button class="pill-tab active" id="tabAll">All Sites</button>
+      <button class="pill-tab" id="tabYoutube">YouTube Only</button>
+    </nav>
+
+    <!-- Controls -->
+    <main class="content-body">
+      <!-- Feature Card 1 -->
+      <div class="card-feature">
+        <div class="card-info">
+          <label for="autoPipToggle" class="title-sm">Auto Picture-in-Picture</label>
+          <span class="body-sm">Pop-up video automatically when switching tabs</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoPipToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Feature Card 2 -->
+      <div class="card-feature">
+        <div class="card-info">
+          <label for="autoExitToggle" class="title-sm">Auto-Exit on Return</label>
+          <span class="body-sm">Close PiP window when returning to video tab</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoExitToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- SINGLE Prominent Primary Button with Clean Vector Icon -->
+      <button id="triggerPipBtn" class="button-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Toggle Picture-in-Picture</span>
+        <span class="shortcut-pill">Alt + P</span>
+      </button>
+
+      <!-- Floating Dark Capsule Toast with In/Out Animation -->
+      <div id="toast" class="toast hidden">
+        <span class="toast-dot"></span>
+        <span id="toastMsg">Scope: All Sites</span>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="siteStatus">Connected Site</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+/* Ultra-Aesthetic Hardware Container Design Tokens */
+:root {
+  --canvas: #ffffff;
+  --canvas-gradient: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --surface-soft: #f1f5f9;
+  --hairline: #e2e8f0;
+  --hairline-soft: #f1f5f9;
+  
+  --primary: #0064e0;
+  --ink-deep: #0f172a;
+  --ink-button: #09090b;
+  --charcoal: #27272a;
+  --steel: #64748b;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --rounded-xl: 16px;
+  --rounded-full: 100px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 340px;
+  font-family: var(--font-family);
+  background: var(--canvas-gradient);
+  color: var(--ink-deep);
+  padding: 20px;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  color: var(--ink-deep);
+  transition: transform 0.2s ease;
+}
+
+.top-nav:hover .brand-icon {
+  transform: rotate(6deg) scale(1.05);
+}
+
+.brand-logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ink-deep);
+}
+
+.badge-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.14px;
+  background-color: #09090b;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: var(--rounded-full);
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.15);
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heading-lg {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  color: var(--ink-deep);
+}
+
+.body-sm {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.14px;
+  color: var(--steel);
+}
+
+/* Category Pill Navigation Tabs */
+.pill-tabs-nav {
+  display: flex;
+  gap: 6px;
+  background-color: var(--surface-soft);
+  padding: 4px;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--hairline);
+}
+
+.pill-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--steel);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill-tab.active {
+  background-color: #ffffff;
+  color: var(--ink-deep);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Content Body & Elevated Feature Cards */
+.content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.card-feature {
+  background-color: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-xl);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transform: translateZ(0);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-feature:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title-sm {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+  color: var(--ink-deep);
+}
+
+/* Switch Toggle */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1;
+  transition: background-color 0.2s ease;
+  border-radius: var(--rounded-full);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  transition: transform 0.2s ease;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* SINGLE Prominent Primary Pill Button (Butter-Smooth GPU Accelerated) */
+.button-primary {
+  width: 100%;
+  height: 46px;
+  background-color: #09090b;
+  color: #ffffff;
+  border: none;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  box-shadow: 0 4px 14px rgba(9, 9, 11, 0.2);
+  transform: translateZ(0);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-primary:hover {
+  background-color: #27272a;
+  transform: translateY(-1px) translateZ(0);
+  box-shadow: 0 6px 20px rgba(9, 9, 11, 0.3);
+}
+
+.button-primary:active {
+  transform: translateY(0) translateZ(0);
+  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.2);
+}
+
+.shortcut-pill {
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: var(--rounded-full);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Floating Glass Capsule Toast with Entry & Exit Animations */
+.toast {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+  padding: 8px 14px;
+  border-radius: var(--rounded-full);
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show {
+  animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast.hiding {
+  animation: toastOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.toast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  flex-shrink: 0;
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.92);
+  }
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline-soft);
+  font-size: 11px;
+  color: var(--steel);
+}
